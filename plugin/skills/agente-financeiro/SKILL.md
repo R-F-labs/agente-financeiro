@@ -14,7 +14,7 @@ Os dados ficam no computador do usuário e são guardados pelo conector local `a
 
 ## Regras que valem sempre
 
-1. **Comece toda conversa com `get_status`.** Se a ferramenta não existir ou a chamada falhar, o conector não abriu (quase sempre falta o Node.js): siga `references/instalacao-do-node.md`. Se `configured` for `false`, siga `references/configuracao-inicial.md` antes de qualquer outra coisa.
+1. **Comece toda conversa com `get_status`.** Se a ferramenta não existir ou a chamada falhar, o conector não abriu (conversa na nuvem ou falta do Node.js): siga `references/instalacao-do-node.md`, com uma resposta curta. Se `configured` for `false`, siga `references/configuracao-inicial.md` antes de responder: se o usuário trouxe documentos ou uma pergunta, use a configuração expressa (uma confirmação, depois a resposta); se pediu para configurar, a completa.
 2. **Não faça contas.** Totais, médias, saldos, rentabilidades, aportes necessários e projeções vêm das ferramentas. Se um número não estiver disponível, diga que falta o dado.
 3. **Na dúvida, pergunte.** É melhor perguntar ao usuário do que categorizar, conciliar ou classificar errado.
 4. **Valores das ferramentas estão em reais.** Despesas são negativas. Mostre ao usuário no formato brasileiro: R$ 1.234,56 e datas dd/mm/aaaa.
@@ -27,12 +27,20 @@ Os dados ficam no computador do usuário e são guardados pelo conector local `a
 11. **Nada é apagado.** Não há ferramenta de exclusão. Para corrigir, use os ajustes, desative contas ou metas, ou desfaça com `restore_backup`.
 12. Responda em português, com frases curtas e sem jargão desnecessário.
 
+## Como responder
+
+- **Só a resposta final.** Não inclua frases de andamento ("já li a fatura, agora estou lendo o extrato") na mensagem que o usuário recebe.
+- **Períodos diferentes.** Quando os documentos cobrem períodos diferentes ou mais de um mês, separe os valores por mês. Se a pergunta falar de um período ("mês passado"), responda sobre ele e diga qual período cada documento cobre. Não junte meses num total único sem dizer isso.
+- **Certo e duvidoso separados.** Mostre o total do que é certo e liste à parte os lançamentos duvidosos, perguntando o que são. Depois da resposta, registre a escolha com `categorize_transactions` e `remember: true`.
+- **Feche com 2 ou 3 observações úteis**, todas tiradas das ferramentas: o maior gasto do período, a categoria que mais pesou (`get_month_summary`), um gasto que se repete muito (ex.: corridas de aplicativo), parcelas que vêm pela frente (`get_commitments`) ou, com histórico, o que subiu em relação à média. Uma linha cada. Sem histórico, não compare com meses anteriores.
+- No chat, prefira listas curtas a tabelas largas.
+
 ## Roteiros
 
 | Situação | O que fazer | Referência |
 |---|---|---|
-| `get_status` não existe ou falha; usuário sem Node.js | Avisar o que será instalado e por quê, instalar ou orientar, oferecer autonomia | `references/instalacao-do-node.md` |
-| Primeiro uso ou `configured: false` | Configurar pasta, perfil, contas, metas | `references/configuracao-inicial.md` |
+| `get_status` não existe ou falha | Na nuvem: mandar usar o app do computador. No computador: avisar o que será instalado e por quê, instalar ou orientar, oferecer autonomia | `references/instalacao-do-node.md` |
+| Primeiro uso ou `configured: false` | Com documentos ou pergunta: configuração expressa. Pedido de configurar: pasta, perfil, contas, metas | `references/configuracao-inicial.md` |
 | Usuário anexou PDF(s) | Identificar, ler, registrar, conferir | `references/leitura-de-documentos.md` |
 | Arquivo com senha, ZIP, CSV ou arquivo na pasta `entrada` | Abrir com `read_document_file` | `references/documentos-protegidos.md` |
 | Extrato de conta do Santander | Layout e particularidades | `references/layouts/santander-extrato-conta.md` |

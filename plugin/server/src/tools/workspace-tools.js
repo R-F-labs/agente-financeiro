@@ -16,7 +16,11 @@ export const workspaceTools = [
         return {
           configured: false,
           suggestedDataDir: status.suggestedDataDir,
-          nextSteps: ['Pergunte ao usuário onde guardar os dados (sugira uma pasta sincronizada com a nuvem) e chame setup_workspace.'],
+          nextSteps: [
+            'Se o usuário trouxe documentos ou uma pergunta, faça a configuração expressa: uma confirmação com a pasta sugerida e as contas dos documentos, depois setup_workspace, upsert_account, o registro dos documentos e a resposta.',
+            'Se ele pediu para configurar, pergunte onde guardar os dados (sugira uma pasta sincronizada com a nuvem) e chame setup_workspace.',
+            'Não some valores por conta própria: registre os documentos e use as ferramentas.',
+          ],
         };
       }
       const store = requireStore();
@@ -61,7 +65,7 @@ export const workspaceTools = [
         inputDir: result.layout.inbox,
         backupsDir: result.layout.backups,
         spreadsheetsDir: result.layout.spreadsheets,
-        nextSteps: ['Siga o roteiro de configuração: perfil, contas, metas e primeiro documento.'],
+        nextSteps: ['Cadastre as contas dos documentos e registre-os. Perfil e metas podem ficar para depois, quando o usuário quiser o fechamento mensal ou a análise de investimentos.'],
       };
     },
   },
