@@ -9,6 +9,7 @@ Todas as mudanças relevantes deste projeto são registradas aqui. O formato seg
 ### Adicionado
 
 - Guia da skill para quando o conector não abre por falta do Node.js: o assistente avisa o que vai instalar e por quê, pede autorização, instala pelo `winget` ou `brew` no Claude Code, orienta a instalação manual quando não consegue (ou no Cowork) e pode explicar como o usuário libera, ele mesmo, esses comandos para o assistente rodar sem pedir aprovação a cada vez.
+- Em conversas na nuvem (navegador, celular, mensageiro), onde o conector nunca roda, o assistente responde em poucas linhas que o agente funciona no aplicativo de computador, sem falar de instalação, e pode oferecer uma leitura avulsa do documento, avisando que nada é registrado nem conferido.
 
 ## [0.3.0] - 2026-11-23
 
