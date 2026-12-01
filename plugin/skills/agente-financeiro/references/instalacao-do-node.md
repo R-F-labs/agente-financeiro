@@ -157,6 +157,8 @@ Regras desta seção:
 
 ## 9. Leitura avulsa sem o conector
 
+Só vale quando as ferramentas do conector não existem na conversa (nuvem, Node ausente). Se `get_status` responde, mesmo com `configured: false`, o caminho é a configuração expressa de `configuracao-inicial.md`, não a leitura avulsa.
+
 Quando o conector não está disponível, você pode oferecer uma vez uma olhada rápida nos documentos anexados (por exemplo, os maiores gastos do extrato). Só faça se o usuário aceitar, e deixe claro antes e no fim:
 
 - nada foi registrado, conferido com os totais nem guardado para os próximos meses;

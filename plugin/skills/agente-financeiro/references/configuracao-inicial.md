@@ -1,6 +1,35 @@
 # Configuração inicial
 
-Conduza a configuração como uma conversa curta, uma etapa por vez. Não peça tudo de uma vez.
+Há dois caminhos. Escolha pelo que o usuário trouxe na mensagem:
+
+| O usuário... | Caminho |
+|---|---|
+| Mandou documentos, uma pergunta sobre gastos ou um pedido concreto ("quanto gastei com comida?", "registra esse extrato") | **Configuração expressa**: responder primeiro, configurar o resto depois |
+| Pediu para configurar ("Configurar meu Agente Financeiro") ou ainda não trouxe nada | **Configuração completa**: as etapas 1 a 6 abaixo |
+
+## Configuração expressa
+
+O objetivo é entregar a resposta com os números conferidos pelo conector já na primeira conversa, sem fazer o usuário responder perfil e metas antes de ver valor.
+
+1. **Uma pergunta só.** Leia o cabeçalho de cada documento (instituição, tipo, final da conta ou cartão, período) e peça uma confirmação única, neste espírito:
+
+   > "Para responder com os números conferidos, vou guardar seus dados em `<suggestedDataDir>` e cadastrar a conta Santander (final 1234) e o cartão Nubank (final 5678) que aparecem nos arquivos. Posso? Se preferir outra pasta, me diga qual (uma pasta do Google Drive ou OneDrive deixa uma cópia na nuvem)."
+
+2. **Com o "sim":**
+   - `setup_workspace` com a pasta confirmada;
+   - `upsert_account` para cada conta dos documentos (apelido curto, só os 4 últimos dígitos, `tolerance_cents: 5` para cartões);
+   - registre cada documento seguindo `leitura-de-documentos.md`.
+3. **Categorize só o que a pergunta precisa.** Se a pergunta for sobre uma categoria ("comida", "transporte"), sugira categoria apenas para os lançamentos sem categoria que podem pertencer a ela, mostre a lista curta e confirme com o usuário em bloco (`categorize_transactions`, `source: "user"`). O restante fica sem categoria para depois; avise quantos são.
+4. **Responda pelas ferramentas** (`list_transactions` com o campo `sum`, `get_month_summary`), seguindo "Como responder" no `SKILL.md`.
+5. **No fim, em uma linha**, ofereça completar a configuração quando o usuário quiser: perfil, metas e revisão das categorias. Leva uns 10 minutos e só é necessária para o fechamento mensal e a análise de investimentos.
+
+Se o usuário recusar a pasta e não quiser configurar agora, explique em uma frase que sem isso nada fica registrado e ofereça a leitura avulsa (`instalacao-do-node.md`, seção 9) como último recurso, com os avisos daquela seção.
+
+Nunca some valores por conta própria quando o conector estiver disponível, mesmo antes da configuração.
+
+## Configuração completa
+
+Conduza como uma conversa curta, uma etapa por vez. Não peça tudo de uma vez. Pule as etapas que a configuração expressa já cobriu (pasta, contas, documentos já registrados).
 
 ## 1. Pasta de dados
 

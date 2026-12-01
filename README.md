@@ -83,14 +83,20 @@ No Claude Code, envie: *"Instale o plugin descrito em https://github.com/R-F-lab
 
 ## Primeiros passos
 
-Na primeira conversa, o assistente conduz a configuração:
+Há dois jeitos de começar:
 
-1. **Pasta de dados:** onde os dados ficam guardados. Recomenda-se uma pasta dentro do Google Drive, OneDrive ou iCloud Drive, para ter cópia na nuvem e abrir as planilhas no celular.
-2. **Perfil:** nome como aparece nos extratos, dia do fechamento, perfil de investidor, horizonte, meta de reserva de emergência e restrições.
-3. **Contas:** bancos, cartões e corretoras (apenas os 4 últimos dígitos).
-4. **Categorias:** revisão das categorias padrão.
-5. **Metas:** valor, prazo e prioridade.
-6. **Primeiro documento:** envio do extrato ou da fatura mais recente.
+- **Direto com um extrato (mais rápido).** Anexe o extrato ou a fatura e faça a pergunta, por exemplo *"quanto gastei com comida no mês passado?"*. O assistente pede uma única confirmação (onde guardar os dados e quais contas cadastrar, a partir dos próprios arquivos), registra os documentos, confere os totais e responde. O resto da configuração fica para depois.
+- **Configuração completa (cerca de 10 minutos).** Escreva *"Configurar meu Agente Financeiro"* e o assistente conduz, uma etapa por vez:
+  1. **Pasta de dados:** onde os dados ficam guardados. Recomenda-se uma pasta dentro do Google Drive, OneDrive ou iCloud Drive, para ter cópia na nuvem e abrir as planilhas no celular.
+  2. **Perfil:** nome como aparece nos extratos, dia do fechamento, perfil de investidor, horizonte, meta de reserva de emergência e restrições.
+  3. **Contas:** bancos, cartões e corretoras (apenas os 4 últimos dígitos).
+  4. **Categorias:** revisão das categorias padrão.
+  5. **Metas:** valor, prazo e prioridade.
+  6. **Primeiro documento:** envio do extrato ou da fatura mais recente.
+
+Perfil e metas só são necessários para o fechamento mensal e a análise de investimentos. Dá para completar a configuração aos poucos.
+
+O agente funciona no aplicativo Claude de computador e no Claude Code. Em conversas pelo navegador ou pelo celular, o assistente avisa que é preciso usar o computador.
 
 ## Uso no dia a dia
 

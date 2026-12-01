@@ -8,8 +8,16 @@ Todas as mudanças relevantes deste projeto são registradas aqui. O formato seg
 
 ### Adicionado
 
+- Configuração expressa: quem chega com um extrato e uma pergunta confirma uma única vez a pasta de dados e as contas lidas dos próprios arquivos; o assistente registra os documentos, confere os totais e responde pelas ferramentas. Perfil, metas e revisão das categorias ficam para depois.
+- Regras de resposta na skill: só a resposta final, sem frases de andamento; valores separados por mês quando os documentos cobrem períodos diferentes; lançamentos duvidosos listados à parte; 2 ou 3 observações tiradas das ferramentas no fim.
 - Guia da skill para quando o conector não abre por falta do Node.js: o assistente avisa o que vai instalar e por quê, pede autorização, instala pelo `winget` ou `brew` no Claude Code, orienta a instalação manual quando não consegue (ou no Cowork) e pode explicar como o usuário libera, ele mesmo, esses comandos para o assistente rodar sem pedir aprovação a cada vez.
 - Em conversas na nuvem (navegador, celular, mensageiro), onde o conector nunca roda, o assistente responde em poucas linhas que o agente funciona no aplicativo de computador, sem falar de instalação, e pode oferecer uma leitura avulsa do documento, avisando que nada é registrado nem conferido.
+
+### Alterado
+
+- Com o conector disponível, o assistente não soma mais valores por conta própria antes da configuração; a leitura avulsa fica restrita a quando o conector não existe na conversa.
+- Mensagens `nextSteps` de `get_status` e `setup_workspace` orientam a configuração expressa.
+- README: "Primeiros passos" explica os dois jeitos de começar e quanto tempo leva a configuração completa.
 
 ## [0.3.0] - 2026-11-23
 
