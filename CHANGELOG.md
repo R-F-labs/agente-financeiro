@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste projeto são registradas aqui. O formato seg
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue
 [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Adicionado
+
+- Atualização automática: ao fim da configuração, o assistente oferece ligar o auto-update do catálogo no Claude Code e preparar o acesso ao GitHub (`gh auth login` pelo usuário e `gh auth setup-git` com autorização), para que as novas versões cheguem sem atualização manual. O README explica o mesmo passo a passo.
+
 ## [0.4.0] - 2026-12-01
 
 ### Adicionado

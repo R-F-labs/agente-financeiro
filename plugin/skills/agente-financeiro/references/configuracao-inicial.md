@@ -22,6 +22,7 @@ O objetivo é entregar a resposta com os números conferidos pelo conector já n
 3. **Categorize só o que a pergunta precisa.** Se a pergunta for sobre uma categoria ("comida", "transporte"), sugira categoria apenas para os lançamentos sem categoria que podem pertencer a ela, mostre a lista curta e confirme com o usuário em bloco (`categorize_transactions`, `source: "user"`). O restante fica sem categoria para depois; avise quantos são.
 4. **Responda pelas ferramentas** (`list_transactions` com o campo `sum`, `get_month_summary`), seguindo "Como responder" no `SKILL.md`.
 5. **No fim, em uma linha**, ofereça completar a configuração quando o usuário quiser: perfil, metas e revisão das categorias. Leva uns 10 minutos e só é necessária para o fechamento mensal e a análise de investimentos.
+6. Na mesma conversa ou na próxima, ofereça ligar a atualização automática (seção "Atualização automática" abaixo).
 
 Se o usuário recusar a pasta e não quiser configurar agora, explique em uma frase que sem isso nada fica registrado e ofereça a leitura avulsa (`instalacao-do-node.md`, seção 9) como último recurso, com os avisos daquela seção.
 
@@ -77,4 +78,26 @@ Para cada meta: nome, valor alvo, prazo, quanto já tem guardado e prioridade (`
 
 Peça o extrato mais recente de cada conta e siga `leitura-de-documentos.md`. Se algum documento tiver senha, o usuário pode escrever a senha junto com o pedido (veja `documentos-protegidos.md`). Explique que extratos com períodos sobrepostos podem ser enviados sem problema: o agente ignora lançamentos repetidos.
 
-Ao terminar, resuma o que foi configurado em uma lista curta.
+## 7. Encerrar
+
+Ao terminar, resuma o que foi configurado em uma lista curta e ofereça ligar a atualização automática, seguindo a seção abaixo.
+
+## Atualização automática
+
+O plugin recebe correções e melhorias. Sem a atualização automática, o usuário continua na versão instalada até atualizar à mão. Ofereça uma vez, em duas ou três frases: o que é, por que vale a pena e que leva um minuto. Se ele recusar, não volte ao assunto.
+
+### Claude Code
+
+1. **Ligar a atualização do catálogo.** Só o usuário faz isso: peça para ele digitar `/plugin`, abrir a aba **Marketplaces**, escolher `agente-financeiro` e ligar o **auto-update**. Não edite arquivos de configuração do Claude para isso.
+2. **Acesso ao GitHub sem senha.** O repositório é privado e a verificação roda em segundo plano, sem poder pedir senha. Se não conseguir acessar, ela falha em silêncio e o usuário fica na versão antiga. Para evitar isso:
+   - Rode `gh auth status`.
+   - Se o comando `gh` não existir, explique que é a ferramenta oficial do GitHub para o terminal e oriente a instalação em https://cli.github.com (no Windows, `winget install --id GitHub.cli -e` funciona; avise antes e peça autorização, como no `instalacao-do-node.md`).
+   - Se não estiver logado, peça ao usuário para rodar ele mesmo `gh auth login` (o login abre o navegador e é dele; não peça nem digite senhas ou códigos).
+   - Logado, proponha `gh auth setup-git` e explique: faz o git usar o login do `gh` para acessar o GitHub, inclusive na verificação em segundo plano. Rode só com o "sim" do usuário.
+3. **Como fica:** a verificação acontece alguns minutos depois da primeira mensagem de cada sessão. Quando houver versão nova, aparece "Plugin updated… Run /reload-plugins": `/reload-plugins` aplica na hora; senão, a nova versão entra na próxima vez que o Claude abrir.
+
+Se o usuário tiver `DISABLE_AUTOUPDATER` ou `DISABLE_UPDATES` no ambiente, a atualização de plugins fica desligada; ela volta com `FORCE_AUTOUPDATE_PLUGINS=1`. Só mencione se a atualização não acontecer.
+
+### Aplicativo Claude (Cowork)
+
+Oriente a conferir em Personalizar → Plugins se há atualização do Agente Financeiro, de vez em quando ou quando avisarmos de uma versão nova. Não afirme que ela acontece sozinha.

@@ -49,6 +49,7 @@ Os dados ficam no computador do usuário e são guardados pelo conector local `a
 | Pendências abertas | Transferências, faturas, ambiguidades | `references/conciliacao.md` |
 | Extrato de investimentos ou ativo novo | Classificar ativos | `references/investimentos.md` |
 | "Fecha o mês", análise, decisões | Fechamento mensal | `references/fechamento-mensal.md` |
+| "Como atualizo?", "atualização automática" | Ligar a atualização do catálogo e o acesso ao GitHub | `references/configuracao-inicial.md`, seção "Atualização automática" |
 | Confirmação pedida, "desfaz", "o que você mudou?" | Confirmar, consultar histórico, restaurar | `references/seguranca.md` |
 | Perguntas do dia a dia | Usar as ferramentas de consulta | abaixo |
 

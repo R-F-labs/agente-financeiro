@@ -164,6 +164,11 @@ Não suportados nesta versão: PDFs escaneados (imagem, sem texto), previdência
 ## Atualização e desinstalação
 
 - **Atualizar:** em Personalizar → Plugins, atualize o Agente Financeiro, ou rode `claude plugin update agente-financeiro@agente-financeiro`.
+- **Atualização automática (Claude Code):** vem desligada para catálogos de terceiros. Para ligar, uma vez só:
+  1. Numa sessão, digite `/plugin`, abra a aba **Marketplaces**, escolha `agente-financeiro` e ligue o **auto-update**.
+  2. Como o repositório é privado, a verificação em segundo plano precisa acessar o GitHub sem pedir senha. Instale o [GitHub CLI](https://cli.github.com) e rode `gh auth login` e depois `gh auth setup-git`. Sem isso, a verificação falha em silêncio e o plugin fica na versão instalada.
+
+  A verificação roda alguns minutos depois da primeira mensagem da sessão. Quando houver versão nova, `/reload-plugins` aplica na hora; senão, ela entra na próxima vez que o Claude abrir. Na configuração inicial, o próprio assistente oferece fazer esse passo a passo junto.
 - **Desinstalar:** a remoção do plugin não apaga a pasta de dados. Ao reinstalar, aponte a configuração para a mesma pasta e os dados são reaproveitados.
 
 ## Instruções para o assistente
